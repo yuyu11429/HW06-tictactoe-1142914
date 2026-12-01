@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>井字棋 Tic-Tac-Toe | 1142914 HW06</title>
+  <meta name="description" content="HW06 井字棋：電腦後手、使用 Minimax 演算法，永不落敗。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet">
+    <header class="head">
+      <h1 id="pageTitle">111xxxxx HW06　井字棋</h1>
+      <p class="sub">你先下（<span class="ink-x">✕</span>），電腦後手（<span class="ink-o">○</span>）。電腦使用 Minimax 演算法，不會輸。</p>
+    </header>
+
+    <section class="board-wrap" aria-label="井字棋棋盤">
+      <svg class="grid-lines" viewBox="0 0 300 300" aria-hidden="true">
+        <line x1="100" y1="12"  x2="100" y2="288" pathLength="1"/>
+        <line x1="200" y1="12"  x2="200" y2="288" pathLength="1"/>
+        <line x1="12"  y1="100" x2="288" y2="100" pathLength="1"/>
+        <line x1="12"  y1="200" x2="288" y2="200" pathLength="1"/>
+      </svg>
+      <div id="board" class="board"></div>
+      <svg id="strike" class="strike" viewBox="0 0 300 300" aria-hidden="true">
+        <line id="strikeLine" x1="0" y1="0" x2="0" y2="0" pathLength="1"/>
+      </svg>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">輪到你了，請點選一格。</p>
+
+    <section class="scores" aria-label="戰績">
+      <div><span id="sWin">0</span>你勝</div>
+      <div><span id="sDraw">0</span>平手</div>
+      <div><span id="sLose">0</span>電腦勝</div>
+    </section>
+
+    <div class="actions">
+      <button id="restart" class="btn">再來一局</button>
+      <button id="reset" class="btn ghost">清除戰績</button>
+    </div>
+
+    <p id="info" class="info"></p>
+
+    <footer class="foot">HW06-<span id="fId">111xxxxx</span>-<span id="fName">何大一</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

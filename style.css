@@ -1,0 +1,90 @@
+:root{
+  --paper:#f4f7f9;
+  --grid:#d3dfe8;
+  --ink:#1f3a93;     /* 藍筆：玩家 X */
+  --pencil:#d6333b;  /* 紅筆：電腦 O */
+  --graphite:#2b2f36;
+  --muted:#6b7683;
+  --line:#2b2f36;
+  --cell-hover:rgba(31,58,147,.07);
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#16191d; --grid:#242a31; --ink:#7f9bff; --pencil:#ff7a80;
+    --graphite:#e8ebee; --muted:#98a2ad; --line:#e8ebee;
+    --cell-hover:rgba(127,155,255,.1);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--font); color:var(--graphite); background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  display:flex; justify-content:center;
+}
+.sheet{width:min(100%,460px); padding:28px 20px 36px; text-align:center}
+.head h1{font-size:1.55rem; font-weight:700; margin:0 0 8px; letter-spacing:.02em}
+.sub{margin:0 auto 22px; color:var(--muted); font-size:.92rem; line-height:1.6; max-width:34ch}
+.ink-x{color:var(--ink); font-weight:700} .ink-o{color:var(--pencil); font-weight:700}
+
+/* 棋盤 */
+.board-wrap{position:relative; width:100%; aspect-ratio:1; margin:0 auto}
+.grid-lines,.strike{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.grid-lines line{
+  stroke:var(--line); stroke-width:5; stroke-linecap:round;
+  stroke-dasharray:1; stroke-dashoffset:1;
+  animation:draw .7s ease-out forwards;
+}
+.grid-lines line:nth-child(2){animation-delay:.12s}
+.grid-lines line:nth-child(3){animation-delay:.24s}
+.grid-lines line:nth-child(4){animation-delay:.36s}
+.board{position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr)}
+.cell{
+  background:none; border:0; padding:0; cursor:pointer; position:relative;
+  border-radius:12px; transition:background .15s;
+}
+.cell:hover:not(:disabled),.cell:focus-visible{background:var(--cell-hover)}
+.cell:focus-visible{outline:2px solid var(--ink); outline-offset:-4px}
+.cell:disabled{cursor:default}
+.cell svg{position:absolute; inset:18%; width:64%; height:64%; overflow:visible}
+.mark{fill:none; stroke-width:11; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; animation:draw .35s ease-out forwards}
+.mark.x{stroke:var(--ink)} .mark.o{stroke:var(--pencil)}
+.mark.x:nth-child(2){animation-delay:.18s}
+.cell.win svg{animation:pulse .6s ease-in-out 3}
+
+.strike line{stroke-width:9; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:.0}
+.strike.show line{opacity:.85; animation:draw .5s ease-out forwards}
+.strike.x line{stroke:var(--ink)} .strike.o line{stroke:var(--pencil)} .strike.draw line{stroke:var(--muted)}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.board-wrap.shake{animation:shake .3s}
+
+/* 文字與按鈕 */
+.status{min-height:1.6em; margin:20px 0 14px; font-size:1.05rem; font-weight:500}
+.status.thinking::after{content:"…"; animation:blink 1s steps(3) infinite}
+@keyframes blink{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+.scores{display:flex; justify-content:center; gap:10px; margin-bottom:18px}
+.scores div{
+  flex:1; max-width:120px; padding:10px 0; font-size:.82rem; color:var(--muted);
+  background:var(--paper); border:1.5px solid var(--line); border-radius:8px;
+}
+.scores span{display:block; font-size:1.5rem; font-weight:700; color:var(--graphite)}
+.actions{display:flex; gap:10px; justify-content:center}
+.btn{
+  font:inherit; font-weight:500; padding:10px 20px; border-radius:8px; cursor:pointer;
+  background:var(--graphite); color:var(--paper); border:1.5px solid var(--graphite);
+}
+.btn:hover{opacity:.88} .btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.btn.ghost{background:transparent; color:var(--graphite)}
+.info{margin:16px 0 0; font-size:.78rem; color:var(--muted); min-height:1.2em}
+.foot{margin-top:24px; font-size:.8rem; color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important}
+}
